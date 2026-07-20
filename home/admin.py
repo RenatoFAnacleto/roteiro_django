@@ -1,10 +1,15 @@
 from django.contrib import admin
 
-from .models import Mensagem
+from .models import Categoria, Mensagem
 
 # Register your models here.
+@admin.register(Categoria)
+class CategoriaAdmin(admin.ModelAdmin):
+    list_display = ("nome",)
+    search_fields = ("nome",)
 
 @admin.register(Mensagem)
 class MensagemAdmin(admin.ModelAdmin):
-    list_display = ("titulo", "escrita_em")
+    list_display = ("titulo","categoria","escrita_em")
+    list_filter = ("categoria",)
     search_fields = ("titulo", "conteudo")
